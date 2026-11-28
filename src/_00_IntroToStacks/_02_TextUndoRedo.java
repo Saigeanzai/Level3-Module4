@@ -1,29 +1,45 @@
 package _00_IntroToStacks;
 
 import java.awt.event.KeyListener;
+import java.util.Stack;
 import java.awt.event.KeyEvent;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-public class _02_TextUndoRedo {
+public class _02_TextUndoRedo implements KeyListener {
+
+	JFrame frame;
+	JPanel panel;
+	JLabel label;
+
+	public void createUI() {
+		frame = new JFrame();
+		panel = new JPanel();
+		label = new JLabel();
+
+		frame.setSize(500, 200);
+
+		panel.add(label);
+		frame.add(panel);
+
+		frame.setVisible(true);
+
+		frame.addKeyListener(this);
+
+	}
+
 	public static void main(String[] args) {
 		/*
 		 * Create a JFrame with a JPanel and a JLabel.
 		 */
-		JFrame frame = new JFrame();
-		JPanel panel = new JPanel();
-		JLabel label = new JLabel();
-		panel.add(label);
-		frame.add(panel);
+
 		/*
 		 * Every time a key is pressed, add that character to the JLabel. It should look
 		 * like a basic text editor.
 		 */
-		//frame.addActionListener(e -> {
-		//	System.out.println("");
-		//});
+
 		/*
 		 * Make it so that every time the BACKSPACE key is pressed, the last character
 		 * is erased from the JLabel.
@@ -37,6 +53,34 @@ public class _02_TextUndoRedo {
 		 * Choose a key to be the Undo key. Make it so that when that key is pressed,
 		 * the top Character is popped off the Stack and added back to the JLabel.
 		 */
+
+		_02_TextUndoRedo obj = new _02_TextUndoRedo();
+
+		obj.createUI();
+
+	}
+
+	@Override
+	public void keyPressed(KeyEvent arg0) {
+		// TODO Auto-generated method stub
+		Stack<Character> characters = new Stack<Character>();
+		label.setText(label.getText() + arg0.getKeyChar());
+
+		if (arg0.getKeyCode() == 8) {
+//label.getText().lastIndexOf(label.getText(length))
+			//label.remove(label.getText().length());
+		}
+	}
+
+	@Override
+	public void keyReleased(KeyEvent arg0) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void keyTyped(KeyEvent arg0) {
+		// TODO Auto-generated method stub
 
 	}
 }
