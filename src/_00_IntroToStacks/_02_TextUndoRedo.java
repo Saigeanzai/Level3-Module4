@@ -13,6 +13,7 @@ public class _02_TextUndoRedo implements KeyListener {
 	JFrame frame;
 	JPanel panel;
 	JLabel label;
+	Stack<Character> characters = new Stack<Character>();
 
 	public void createUI() {
 		frame = new JFrame();
@@ -63,12 +64,17 @@ public class _02_TextUndoRedo implements KeyListener {
 	@Override
 	public void keyPressed(KeyEvent arg0) {
 		// TODO Auto-generated method stub
-		Stack<Character> characters = new Stack<Character>();
-		label.setText(label.getText() + arg0.getKeyChar());
 
+		label.setText(label.getText() + arg0.getKeyChar());
 		if (arg0.getKeyCode() == 8) {
-//label.getText().lastIndexOf(label.getText(length))
-			//label.remove(label.getText().length());
+			char deleted = label.getText().charAt(label.getText().length() - 2);
+			characters.push(deleted);
+			label.setText(label.getText().substring(0, label.getText().length() - 2));
+		}
+		if (arg0.getKeyCode() == 37) {
+			if (!characters.isEmpty())
+				label.setText(label.getText().substring(0, label.getText().length() - 1) + characters.pop());
+
 		}
 	}
 
